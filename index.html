@@ -226,6 +226,27 @@ body.pm-lock{overflow:hidden}
 @media (max-width:960px){.trust{grid-template-columns:repeat(2,1fr)}.infostrip{grid-template-columns:1fr}}
 @media (max-width:640px){.pm{padding:0;align-items:flex-end}.pm-box{border-radius:18px 18px 0 0;max-height:92vh;padding:24px 20px}.pm-head{gap:14px}.pm-tile{flex-basis:88px;height:88px}.pm-box h3{font-size:20px}.trust{grid-template-columns:1fr}.fab{right:14px;bottom:14px;padding:12px 16px}}
 
+/* hundred badge */
+.seal{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;box-shadow:inset 0 0 0 3px var(--accent),inset 0 0 0 5px rgba(255,255,255,.75)}
+.seal.big{width:84px;height:84px;font-size:28px;box-shadow:inset 0 0 0 4px var(--accent),inset 0 0 0 7px rgba(255,255,255,.75)}
+.hundred{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:10px 18px 10px 10px;border:1px solid var(--line);background:var(--white);border-radius:999px;transition:border-color .2s}
+.hundred:hover{border-color:var(--accent)}
+.hundred b{display:block;font-size:14.5px}
+.hundred small{display:block;font-size:12px;color:var(--muted)}
+.hb{display:flex;gap:26px;align-items:center;background:var(--accent-2);border-radius:var(--radius);padding:28px 32px;margin-bottom:40px}
+.hb-k{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.hb h3{font-family:var(--serif);font-size:24px;margin:4px 0 6px}
+.hb p{margin:0;font-size:14.5px;color:#4a5957;max-width:720px}
+.promise{margin-top:48px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:32px}
+.promise h3{font-family:var(--serif);font-size:22px;margin:0 0 20px}
+.pr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pr{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:20px}
+.pr-n{display:block;font-size:12px;font-weight:700;color:var(--accent-soft);margin-bottom:8px}
+.pr b{display:block;font-size:16px;margin-bottom:6px}
+.pr p{margin:0;font-size:13.5px;color:rgba(255,255,255,.75)}
+@media (max-width:960px){.pr-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.pr-grid{grid-template-columns:1fr}.hb{flex-direction:column;align-items:flex-start;padding:24px}.promise{padding:24px}.hundred{border-radius:16px}}
+
 /* authors */
 .authors{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .author{background:var(--ink);color:#fff;border-radius:var(--radius);padding:36px;position:relative;overflow:hidden}
@@ -422,6 +443,7 @@ footer b{color:#fff}
         <a href="#books" class="btn primary">만들 수 있는 책 보기 →</a>
         <a href="#make" class="btn">책 만들기 시작</a>
       </div>
+      <a href="#trust" class="hundred"><span class="seal">100</span><span><b>중소벤처기업부 지정 백년소공인</b><small>2026년 7월 지정 · 15년 이상 기술을 지켜 온 소공인</small></span></a>
     </div>
     <div class="covers reveal" aria-hidden="true">
       <img src="images/148912818.jpg" alt="">
@@ -688,11 +710,24 @@ footer b{color:#fff}
       <div><span class="eyebrow">WHY BALHAE</span><h2>믿고 맡길 수 있는 이유</h2></div>
       <p>화려한 광고보다, 오랫동안 책을 만들어 온 기록으로 말씀드립니다.</p>
     </div>
+    <div class="hb reveal">
+      <span class="seal big">100</span>
+      <div><div class="hb-k">중소벤처기업부 지정 · 2026. 7. 27.</div><h3>백년소공인으로 지정되었습니다</h3><p>백년소공인은 한 분야에서 15년 이상 숙련된 기술로 사업을 이어 온 소공인 가운데, 중소벤처기업부가 서류 심사와 현장 평가를 거쳐 지정하는 인증입니다.</p></div>
+    </div>
     <div class="trust">
       <div class="tr reveal"><b>2000년부터</b><h4>26년째 책을 만드는 출판사</h4><p>파주출판도시에서 2000년부터 책을 기획하고 만들어 왔습니다.</p></div>
       <div class="tr reveal"><b>50종+</b><h4>서점에서 팔리는 책을 직접 출판</h4><p>공무원 · 한능검 수험서 50종 이상을 직접 펴냈고, 지금도 예스24 등 온라인 서점에서 판매 중입니다.</p></div>
       <div class="tr reveal"><b>직접 인쇄</b><h4>자체 디지털 인쇄기 보유</h4><p>소량 인쇄는 발해가 직접 인쇄기를 돌려, 적은 부수도 빠르게 일정에 맞춰 만듭니다.</p></div>
       <div class="tr reveal"><b>1:1 상담</b><h4>대표가 직접 상담합니다</h4><p>콜센터가 아니라 책을 만드는 사람이 직접 전화를 받고, 사양부터 일정까지 함께 정합니다.</p></div>
+    </div>
+    <div class="promise reveal">
+      <h3>발해의 약속</h3>
+      <div class="pr-grid">
+        <div class="pr"><span class="pr-n">01</span><b>인쇄 전 PDF 확인</b><p>원하시면 인쇄 전에 PDF로 먼저 보여 드리고, 확인을 받은 뒤 인쇄합니다.</p></div>
+        <div class="pr"><span class="pr-n">02</span><b>우리 실수면 다시 제작</b><p>발해의 실수로 생긴 인쇄 불량은 당연히 다시 만들어 드립니다.</p></div>
+        <div class="pr"><span class="pr-n">03</span><b>대량 주문 전 샘플 1부</b><p>많은 부수를 주문하기 전에 요청하시면 1부를 먼저 테스트로 보내 드립니다.</p></div>
+        <div class="pr"><span class="pr-n">04</span><b>방문 상담 (예약제)</b><p>파주 사무실에서 직접 상담할 수 있어요. 오시기 전에 전화로 약속을 잡아 주세요.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -776,8 +811,9 @@ footer b{color:#fff}
   <div class="wrap">
     <div>
       <b>발해커뮤니케이션</b> · 발해북스<br>
-      대표 양병주 · 경기도 파주시 문발로 115, 106호 (세종출판벤처타운)<br>
-      전화 010-8634-1106 · 이메일 yangbyoungju@gmail.com
+      대표 양병주 · 경기도 파주시 문발로 115, 106호 (문발동, 세종출판벤처타운)<br>
+      <!--BIZINFO-->전화 010-8634-1106 · 이메일 yangbyoungju@gmail.com<br>
+      중소벤처기업부 지정 백년소공인 (2026. 7. 27.)
     </div>
     <div style="text-align:right">© 2026 Balhae Communication. All rights reserved.<br>개인정보처리방침</div>
   </div>
