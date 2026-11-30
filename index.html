@@ -181,6 +181,51 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;line-height:1.25;margi
 @media (max-width:960px){.prods{grid-template-columns:repeat(3,1fr)}.guide-grid{grid-template-columns:1fr}}
 @media (max-width:640px){.prods{grid-template-columns:repeat(2,1fr);gap:28px 14px}.pname{font-size:15px}.pspec{font-size:13px}.guide{padding:24px}}
 
+/* product detail modal */
+.infostrip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.infostrip div{background:var(--accent-2);border-radius:12px;padding:18px 20px}
+.infostrip b{display:block;font-size:16px;margin-bottom:4px}
+.infostrip span{font-size:13.5px;color:#4a5957}
+.pm{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.pm.open{display:flex}
+.pm-bg{position:absolute;inset:0;background:rgba(10,47,49,.55)}
+.pm-box{position:relative;background:var(--white);border-radius:18px;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.3);animation:fadein .25s ease}
+.pm-x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:var(--muted)}
+.pm-head{display:flex;gap:20px;align-items:center;margin-bottom:8px}
+.pm-tile{flex:0 0 120px;height:120px;background:#f1efeb;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pm-tile > *{transform:scale(.9)}
+.pm-cat{font-size:12px;font-weight:700;color:var(--accent)}
+.pm-box h3{font-family:var(--serif);font-size:24px;margin:2px 0 4px}
+.pm-spec{font-size:14px;color:var(--muted)}
+.pm-box h4{font-size:15px;margin:22px 0 8px}
+.pm-who{margin:0;padding-left:18px;font-size:14.5px;color:#334341}
+.pm-who li{margin:3px 0}
+.pm-table{width:100%;border-collapse:collapse;font-size:14px}
+.pm-table td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.pm-table td:first-child{color:var(--muted);width:56px}
+.pm-table td:nth-child(2){font-weight:700;width:42%}
+.pm-table td:last-child{color:#4a5957}
+.pm-tip{margin-top:18px;background:var(--paper);border-radius:10px;padding:14px 16px;font-size:14px;color:#334341}
+.pm-tip::before{content:"TIP  ";font-weight:800;color:var(--accent)}
+.pm-time{margin-top:10px;font-size:13.5px;color:#334341}
+.pm-time b{color:var(--ink);margin-right:6px}
+.pm-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.pm-btns .btn{flex:1;justify-content:center;min-width:200px}
+body.pm-lock{overflow:hidden}
+/* trust */
+.trust-sec{background:var(--white);border-top:1px solid var(--line)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tr{border-top:2px solid var(--ink);padding-top:18px}
+.tr b{display:block;font-family:var(--serif);font-size:30px;color:var(--accent);letter-spacing:-.02em;margin-bottom:6px}
+.tr h4{margin:0 0 6px;font-size:17px}
+.tr p{margin:0;font-size:14px;color:var(--muted)}
+/* floating call */
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:13px 18px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 10px 24px rgba(198,90,46,.35);transition:transform .2s}
+.fab:hover{transform:translateY(-2px)}
+.fab-ic{font-size:17px}
+@media (max-width:960px){.trust{grid-template-columns:repeat(2,1fr)}.infostrip{grid-template-columns:1fr}}
+@media (max-width:640px){.pm{padding:0;align-items:flex-end}.pm-box{border-radius:18px 18px 0 0;max-height:92vh;padding:24px 20px}.pm-head{gap:14px}.pm-tile{flex-basis:88px;height:88px}.pm-box h3{font-size:20px}.trust{grid-template-columns:1fr}.fab{right:14px;bottom:14px;padding:12px 16px}}
+
 /* authors */
 .authors{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .author{background:var(--ink);color:#fff;border-radius:var(--radius);padding:36px;position:relative;overflow:hidden}
@@ -511,7 +556,7 @@ footer b{color:#fff}
         <h4 id="sumTitle">내 책 사양</h4>
         <div class="sub" id="sumSub">선택한 내용이 바로 반영됩니다</div>
         <dl id="sumList"></dl>
-        <div class="price"><b>견적 안내</b><span>사양과 부수를 확인한 뒤 정확한 금액과 일정을 연락드립니다. 학원 정기 주문은 별도 단가로 안내해 드립니다.</span></div>
+        <div class="price"><b>견적 안내</b><span>사양과 부수를 확인한 뒤 정확한 금액과 일정을 연락드립니다. 보통 7일 안에 완성되고, 급한 경우 다음 날 배송도 상담해 드려요. 학원 정기 주문은 별도 단가로 안내해 드립니다.</span></div>
       </aside>
     </div>
   </div>
@@ -531,54 +576,60 @@ footer b{color:#fff}
       <button class="cf" data-f="group">교회 · 단체</button>
     </div>
     <div class="prods" id="prodList">
-      <a class="prod reveal" href="#make" data-cat="academy" data-preset="{&quot;mode&quot;: &quot;academy&quot;, &quot;size&quot;: &quot;B5&quot;, &quot;color&quot;: &quot;흑백&quot;, &quot;binding&quot;: &quot;무선 제본&quot;, &quot;pages&quot;: 100, &quot;qty&quot;: 30}">
+      <a class="prod reveal" data-detail="{&quot;who&quot;: [&quot;매달, 매 학기 같은 교재를 쓰는 학원&quot;, &quot;강사가 직접 만든 자료를 책으로 묶고 싶을 때&quot;, &quot;시중 교재 대신 우리 학원만의 교재가 필요할 때&quot;], &quot;spec&quot;: [[&quot;크기&quot;, &quot;B5 (182×257mm)&quot;, &quot;시중 문제집과 같은 크기&quot;], [&quot;인쇄&quot;, &quot;속지 흑백 · 표지 컬러&quot;, &quot;글과 문제 위주라 흑백이 경제적&quot;], [&quot;종이&quot;, &quot;백색모조 80g&quot;, &quot;교재 · 문제집에 많이 쓰는 하얀 종이&quot;], [&quot;제본&quot;, &quot;무선제본&quot;, &quot;서점 책처럼 책등을 풀로 붙여요&quot;]], &quot;tip&quot;: &quot;학기마다 같은 사양으로 다시 주문하기 쉬워요. 처음 주문한 사양을 기억해 두고 다음 달에도 그대로 찍어 드립니다.&quot;}" href="#make" data-cat="academy" data-preset="{&quot;mode&quot;: &quot;academy&quot;, &quot;size&quot;: &quot;B5&quot;, &quot;color&quot;: &quot;흑백&quot;, &quot;binding&quot;: &quot;무선 제본&quot;, &quot;pages&quot;: 100, &quot;qty&quot;: 30}">
         <div class="tile"><span class="badge">발해 실제 제작</span><div class="real"><img src="images/154206235.jpg" alt="" loading="lazy"><img src="images/194490457.jpg" alt="" loading="lazy"></div></div>
         <div class="pname">학원 교재 · 문제집</div>
         <div class="pspec">B5 · 흑백 · 무선제본</div>
-        <div class="pmeta">적은 부수 OK · 견적 받기 →</div>
+        <div class="pmeta">적은 부수 OK · 자세히 보기 →</div>
       </a>
-      <a class="prod reveal" href="#make" data-cat="academy" data-preset="{&quot;mode&quot;: &quot;academy&quot;, &quot;size&quot;: &quot;A4&quot;, &quot;color&quot;: &quot;흑백&quot;, &quot;binding&quot;: &quot;스프링 제본&quot;, &quot;pages&quot;: 60, &quot;qty&quot;: 20}">
+      <a class="prod reveal" data-detail="{&quot;who&quot;: [&quot;책상에 펼쳐 놓고 필기하며 쓰는 워크북&quot;, &quot;단어장 · 연습장 · 실습 교재&quot;, &quot;강의 노트, 세미나 자료집&quot;], &quot;spec&quot;: [[&quot;크기&quot;, &quot;A4 (210×297mm)&quot;, &quot;프린트 용지와 같은 크기&quot;], [&quot;인쇄&quot;, &quot;속지 흑백 · 표지 컬러&quot;, &quot;필기용 교재에 알맞아요&quot;], [&quot;종이&quot;, &quot;백색모조 80g&quot;, &quot;필기하기 좋은 하얀 종이&quot;], [&quot;제본&quot;, &quot;스프링제본&quot;, &quot;공책처럼 180도 활짝 펼쳐져요&quot;]], &quot;tip&quot;: &quot;페이지가 적어도(20~30쪽) 튼튼하게 묶여서 얇은 교재에도 잘 맞아요.&quot;}" href="#make" data-cat="academy" data-preset="{&quot;mode&quot;: &quot;academy&quot;, &quot;size&quot;: &quot;A4&quot;, &quot;color&quot;: &quot;흑백&quot;, &quot;binding&quot;: &quot;스프링 제본&quot;, &quot;pages&quot;: 60, &quot;qty&quot;: 20}">
         <div class="tile"><div class="mk a4 yellow spring"><i></i><i></i></div></div>
         <div class="pname">스프링 교재 · 워크북</div>
         <div class="pspec">A4 · 흑백 · 스프링제본</div>
-        <div class="pmeta">적은 부수 OK · 견적 받기 →</div>
+        <div class="pmeta">적은 부수 OK · 자세히 보기 →</div>
       </a>
-      <a class="prod reveal" href="#make" data-cat="academy" data-preset="{&quot;mode&quot;: &quot;academy&quot;, &quot;size&quot;: &quot;A4&quot;, &quot;color&quot;: &quot;흑백&quot;, &quot;binding&quot;: &quot;중철 제본&quot;, &quot;pages&quot;: 32, &quot;qty&quot;: 50}">
+      <a class="prod reveal" data-detail="{&quot;who&quot;: [&quot;매주 · 매달 나가는 모의고사, 시험지 묶음&quot;, &quot;설명회 자료, 안내 책자&quot;, &quot;64쪽 이하의 얇은 자료&quot;], &quot;spec&quot;: [[&quot;크기&quot;, &quot;A4 (210×297mm)&quot;, &quot;시험지와 같은 크기&quot;], [&quot;인쇄&quot;, &quot;속지 흑백 · 표지 컬러&quot;, &quot;빠르고 경제적으로&quot;], [&quot;종이&quot;, &quot;백색모조 80g&quot;, &quot;시험지 · 교재용 하얀 종이&quot;], [&quot;제본&quot;, &quot;중철제본&quot;, &quot;종이를 반으로 접어 가운데를 철심으로 찍어요&quot;]], &quot;tip&quot;: &quot;중철은 4의 배수 쪽수(8, 12, 16 … 64쪽)로 만들어요. 64쪽이 넘으면 무선제본을 권해 드립니다.&quot;}" href="#make" data-cat="academy" data-preset="{&quot;mode&quot;: &quot;academy&quot;, &quot;size&quot;: &quot;A4&quot;, &quot;color&quot;: &quot;흑백&quot;, &quot;binding&quot;: &quot;중철 제본&quot;, &quot;pages&quot;: 32, &quot;qty&quot;: 50}">
         <div class="tile"><div class="mk a4 navy thin back"></div><div class="mk a4 white thin front"><i></i><i></i></div></div>
         <div class="pname">모의고사 · 얇은 소책자</div>
         <div class="pspec">A4 · 흑백 · 중철제본</div>
-        <div class="pmeta">적은 부수 OK · 견적 받기 →</div>
+        <div class="pmeta">적은 부수 OK · 자세히 보기 →</div>
       </a>
-      <a class="prod reveal" href="#make" data-cat="person" data-preset="{&quot;mode&quot;: &quot;author&quot;, &quot;size&quot;: &quot;A5&quot;, &quot;color&quot;: &quot;흑백&quot;, &quot;binding&quot;: &quot;무선 제본&quot;, &quot;pages&quot;: 200, &quot;qty&quot;: 20}">
+      <a class="prod reveal" data-detail="{&quot;who&quot;: [&quot;부모님 칠순 · 팔순 기념 책&quot;, &quot;은퇴 기념, 나의 인생 기록&quot;, &quot;가족끼리 나눠 갖는 가족 문집&quot;], &quot;spec&quot;: [[&quot;크기&quot;, &quot;A5 (148×210mm)&quot;, &quot;서점의 일반 소설책 크기&quot;], [&quot;인쇄&quot;, &quot;속지 흑백 · 표지 컬러&quot;, &quot;사진이 많으면 컬러도 가능&quot;], [&quot;종이&quot;, &quot;미색모조 100g&quot;, &quot;눈이 편한 미색 책 종이&quot;], [&quot;제본&quot;, &quot;무선제본&quot;, &quot;서점 책처럼 책등을 풀로 붙여요&quot;]], &quot;tip&quot;: &quot;원고 정리, 사진 배치, 표지 디자인까지 도와드려요. 10~20권만 만들어 가족과 지인에게 선물하는 분이 많아요.&quot;}" href="#make" data-cat="person" data-preset="{&quot;mode&quot;: &quot;author&quot;, &quot;size&quot;: &quot;A5&quot;, &quot;color&quot;: &quot;흑백&quot;, &quot;binding&quot;: &quot;무선 제본&quot;, &quot;pages&quot;: 200, &quot;qty&quot;: 20}">
         <div class="tile"><div class="mk a5 burgundy"><i class="photo"></i><i class="ttl"></i></div></div>
         <div class="pname">자서전 · 회고록</div>
         <div class="pspec">A5 · 흑백 · 무선제본</div>
-        <div class="pmeta">적은 부수 OK · 견적 받기 →</div>
+        <div class="pmeta">적은 부수 OK · 자세히 보기 →</div>
       </a>
-      <a class="prod reveal" href="#make" data-cat="person" data-preset="{&quot;mode&quot;: &quot;author&quot;, &quot;size&quot;: &quot;46판&quot;, &quot;color&quot;: &quot;흑백&quot;, &quot;binding&quot;: &quot;무선 제본&quot;, &quot;pages&quot;: 120, &quot;qty&quot;: 50}">
+      <a class="prod reveal" data-detail="{&quot;who&quot;: [&quot;첫 시집 · 첫 에세이를 내고 싶은 분&quot;, &quot;동인지, 문학회 작품집&quot;, &quot;선물용으로 손에 쏙 들어오는 작은 책&quot;], &quot;spec&quot;: [[&quot;크기&quot;, &quot;46판 (127×188mm)&quot;, &quot;손바닥만 한 작은 책&quot;], [&quot;인쇄&quot;, &quot;속지 흑백 · 표지 컬러&quot;, &quot;글 중심의 책에 알맞아요&quot;], [&quot;종이&quot;, &quot;미색모조 100g&quot;, &quot;눈이 편한 미색 책 종이&quot;], [&quot;제본&quot;, &quot;무선제본&quot;, &quot;서점 책처럼 책등을 풀로 붙여요&quot;]], &quot;tip&quot;: &quot;원고만 보내 주시면 본문 편집과 표지 디자인도 도와드려요. 적은 부수로 찍어 선물하기에도 부담 없어요.&quot;}" href="#make" data-cat="person" data-preset="{&quot;mode&quot;: &quot;author&quot;, &quot;size&quot;: &quot;46판&quot;, &quot;color&quot;: &quot;흑백&quot;, &quot;binding&quot;: &quot;무선 제본&quot;, &quot;pages&quot;: 120, &quot;qty&quot;: 50}">
         <div class="tile"><div class="mk s46 cream"><i class="flower"></i><i class="ttl dark"></i></div></div>
         <div class="pname">시집 · 에세이</div>
         <div class="pspec">46판 · 흑백 · 무선제본</div>
-        <div class="pmeta">적은 부수 OK · 견적 받기 →</div>
+        <div class="pmeta">적은 부수 OK · 자세히 보기 →</div>
       </a>
-      <a class="prod reveal" href="#make" data-cat="person" data-preset="{&quot;mode&quot;: &quot;author&quot;, &quot;size&quot;: &quot;A4&quot;, &quot;color&quot;: &quot;컬러&quot;, &quot;binding&quot;: &quot;무선 제본&quot;, &quot;pages&quot;: 60, &quot;qty&quot;: 10}">
+      <a class="prod reveal" data-detail="{&quot;who&quot;: [&quot;여행 · 가족 사진집&quot;, &quot;작품집 · 포트폴리오 · 전시 도록&quot;, &quot;그림과 사진이 많은 책&quot;], &quot;spec&quot;: [[&quot;크기&quot;, &quot;A4 (210×297mm)&quot;, &quot;사진을 크게 보여 주는 크기&quot;], [&quot;인쇄&quot;, &quot;표지 · 속지 모두 컬러&quot;, &quot;사진과 그림을 선명하게&quot;], [&quot;종이&quot;, &quot;상담 후 추천&quot;, &quot;사진의 느낌에 맞는 종이를 골라 드려요&quot;], [&quot;제본&quot;, &quot;무선제본&quot;, &quot;서점 책처럼 책등을 풀로 붙여요&quot;]], &quot;tip&quot;: &quot;컬러 인쇄는 화면과 색이 조금 다르게 나올 수 있어요. 중요한 책은 1권 먼저 찍어 색을 확인하는 걸 권해요.&quot;}" href="#make" data-cat="person" data-preset="{&quot;mode&quot;: &quot;author&quot;, &quot;size&quot;: &quot;A4&quot;, &quot;color&quot;: &quot;컬러&quot;, &quot;binding&quot;: &quot;무선 제본&quot;, &quot;pages&quot;: 60, &quot;qty&quot;: 10}">
         <div class="tile"><div class="openbook"><span></span><span></span></div></div>
         <div class="pname">사진집 · 포트폴리오</div>
         <div class="pspec">A4 · 컬러 · 무선제본</div>
-        <div class="pmeta">적은 부수 OK · 견적 받기 →</div>
+        <div class="pmeta">적은 부수 OK · 자세히 보기 →</div>
       </a>
-      <a class="prod reveal" href="#make" data-cat="group" data-preset="{&quot;mode&quot;: &quot;author&quot;, &quot;size&quot;: &quot;A5&quot;, &quot;color&quot;: &quot;흑백&quot;, &quot;binding&quot;: &quot;무선 제본&quot;, &quot;pages&quot;: 160, &quot;qty&quot;: 50}">
+      <a class="prod reveal" data-detail="{&quot;who&quot;: [&quot;성경공부 교재, 새가족 교재&quot;, &quot;간증집, 설교집, 묵상집&quot;, &quot;교회 행사 책자&quot;], &quot;spec&quot;: [[&quot;크기&quot;, &quot;A5 (148×210mm)&quot;, &quot;들고 다니기 좋은 크기&quot;], [&quot;인쇄&quot;, &quot;속지 흑백 · 표지 컬러&quot;, &quot;글 중심의 책에 알맞아요&quot;], [&quot;종이&quot;, &quot;미색모조 100g&quot;, &quot;눈이 편한 미색 책 종이&quot;], [&quot;제본&quot;, &quot;무선제본 · 중철제본&quot;, &quot;두꺼우면 무선, 얇으면 중철&quot;]], &quot;tip&quot;: &quot;발해는 신앙서도 직접 출판하고 있어요. 교회 이름을 넣은 표지 디자인도 도와드립니다.&quot;}" href="#make" data-cat="group" data-preset="{&quot;mode&quot;: &quot;author&quot;, &quot;size&quot;: &quot;A5&quot;, &quot;color&quot;: &quot;흑백&quot;, &quot;binding&quot;: &quot;무선 제본&quot;, &quot;pages&quot;: 160, &quot;qty&quot;: 50}">
         <div class="tile"><span class="badge">발해 실제 제작</span><div class="real"><img src="images/199253907.jpg" alt="" loading="lazy"><img src="images/199253909.jpg" alt="" loading="lazy"></div></div>
         <div class="pname">신앙서 · 교회 교재</div>
         <div class="pspec">A5 · 흑백 · 무선제본</div>
-        <div class="pmeta">적은 부수 OK · 견적 받기 →</div>
+        <div class="pmeta">적은 부수 OK · 자세히 보기 →</div>
       </a>
-      <a class="prod reveal" href="#make" data-cat="group" data-preset="{&quot;mode&quot;: &quot;author&quot;, &quot;size&quot;: &quot;B5&quot;, &quot;color&quot;: &quot;컬러&quot;, &quot;binding&quot;: &quot;무선 제본&quot;, &quot;pages&quot;: 80, &quot;qty&quot;: 30}">
+      <a class="prod reveal" data-detail="{&quot;who&quot;: [&quot;학급 문집, 졸업 문집&quot;, &quot;동아리 · 동호회 작품집&quot;, &quot;아이들 그림과 글을 모은 책&quot;], &quot;spec&quot;: [[&quot;크기&quot;, &quot;B5 (182×257mm)&quot;, &quot;그림과 글을 담기 좋은 크기&quot;], [&quot;인쇄&quot;, &quot;표지 · 속지 모두 컬러&quot;, &quot;아이들 그림을 그대로&quot;], [&quot;종이&quot;, &quot;상담 후 추천&quot;, &quot;두께와 느낌을 골라 드려요&quot;], [&quot;제본&quot;, &quot;무선제본&quot;, &quot;서점 책처럼 책등을 풀로 붙여요&quot;]], &quot;tip&quot;: &quot;학생 수만큼만 찍으면 돼요. 원고를 한글이나 PDF로 모아 보내 주시면 편집해 드립니다.&quot;}" href="#make" data-cat="group" data-preset="{&quot;mode&quot;: &quot;author&quot;, &quot;size&quot;: &quot;B5&quot;, &quot;color&quot;: &quot;컬러&quot;, &quot;binding&quot;: &quot;무선 제본&quot;, &quot;pages&quot;: 80, &quot;qty&quot;: 30}">
         <div class="tile"><div class="mk b5 kids"><i class="ttl"></i></div></div>
         <div class="pname">학급 · 졸업 문집</div>
         <div class="pspec">B5 · 컬러 · 무선제본</div>
-        <div class="pmeta">적은 부수 OK · 견적 받기 →</div>
+        <div class="pmeta">적은 부수 OK · 자세히 보기 →</div>
       </a>
+    </div>
+
+    <div class="infostrip reveal">
+      <div><b>보통 7일 안에 완성</b><span>사양과 부수에 따라 달라요. 주문 때 정확한 날짜를 알려 드려요.</span></div>
+      <div><b>급한 교재는 다음 날도 가능</b><span>인쇄 일정이 맞으면 전날 주문, 다음 날 배송까지. 추가 비용이 생길 수 있어요.</span></div>
+      <div><b>견적 상담은 무료</b><span>주문서를 남기거나 전화 주시면 금액과 일정을 먼저 알려 드려요.</span></div>
     </div>
 
     <div class="guide reveal">
@@ -626,6 +677,22 @@ footer b{color:#fff}
     <div class="recruit reveal">
       <div><b>새로운 저자를 찾습니다</b><p>수험서, 교양서, 신앙서, 문학. 원고나 기획안이 있다면 편하게 보내 주세요.</p></div>
       <a href="#contact" class="btn primary">원고 투고하기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust-sec" id="trust">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">WHY BALHAE</span><h2>믿고 맡길 수 있는 이유</h2></div>
+      <p>화려한 광고보다, 오랫동안 책을 만들어 온 기록으로 말씀드립니다.</p>
+    </div>
+    <div class="trust">
+      <div class="tr reveal"><b>2000년부터</b><h4>26년째 책을 만드는 출판사</h4><p>파주출판도시에서 2000년부터 책을 기획하고 만들어 왔습니다.</p></div>
+      <div class="tr reveal"><b>50종+</b><h4>서점에서 팔리는 책을 직접 출판</h4><p>공무원 · 한능검 수험서 50종 이상을 직접 펴냈고, 지금도 예스24 등 온라인 서점에서 판매 중입니다.</p></div>
+      <div class="tr reveal"><b>직접 인쇄</b><h4>자체 디지털 인쇄기 보유</h4><p>소량 인쇄는 발해가 직접 인쇄기를 돌려, 적은 부수도 빠르게 일정에 맞춰 만듭니다.</p></div>
+      <div class="tr reveal"><b>1:1 상담</b><h4>대표가 직접 상담합니다</h4><p>콜센터가 아니라 책을 만드는 사람이 직접 전화를 받고, 사양부터 일정까지 함께 정합니다.</p></div>
     </div>
   </div>
 </section>
@@ -689,6 +756,20 @@ footer b{color:#fff}
     </div>
   </div>
 </section>
+
+<div class="pm" id="pm" aria-hidden="true">
+  <div class="pm-bg" data-close></div>
+  <div class="pm-box" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="pm-x" type="button" data-close aria-label="닫기">×</button>
+    <div class="pm-head"><div class="pm-tile" id="pmTile"></div><div><div class="pm-cat" id="pmCat"></div><h3 id="pmTitle"></h3><div class="pm-spec" id="pmSpec"></div></div></div>
+    <h4>이런 분께 좋아요</h4><ul class="pm-who" id="pmWho"></ul>
+    <h4>추천 사양</h4><table class="pm-table" id="pmTable"></table>
+    <div class="pm-tip" id="pmTip"></div>
+    <div class="pm-time"><b>제작 기간</b> 보통 7일 안에 완성 · 급하면 다음 날 배송도 가능 (일정 확인 후, 추가 비용)</div>
+    <div class="pm-btns"><a href="#make" class="btn primary" id="pmOrder">이 사양으로 주문서 쓰기 →</a><a href="tel:01086341106" class="btn">전화 상담 010-8634-1106</a></div>
+  </div>
+</div>
+<a class="fab" href="tel:01086341106" aria-label="전화 상담"><span class="fab-ic">☎</span><span class="fab-tx">전화 상담</span></a>
 </main>
 
 <footer>
@@ -816,17 +897,40 @@ document.getElementById('prodTabs').addEventListener('click', e => {
   document.querySelectorAll('#prodTabs .cf').forEach(x => x.classList.toggle('on', x === t));
   document.querySelectorAll('#prodList .prod').forEach(p => p.classList.toggle('hide', t.dataset.f !== 'all' && p.dataset.cat !== t.dataset.f));
 });
-// 상품 -> 주문서 사양 채우기
-document.querySelectorAll('.prod[data-preset]').forEach(a => a.addEventListener('click', e => {
-  e.preventDefault();
-  const p = JSON.parse(a.dataset.preset), f = document.getElementById('orderForm');
-  const mb = document.querySelector('.mode[data-m="' + p.mode + '"]'); if (mb) mb.click();
-  ['size','color','binding'].forEach(k => { const r = f.querySelector('input[name="' + k + '"][value="' + p[k] + '"]'); if (r) r.checked = true; });
-  if (f.elements.pages) f.elements.pages.value = p.pages;
-  if (f.elements.qty) f.elements.qty.value = p.qty;
-  f.dispatchEvent(new Event('change', { bubbles: true }));
-  document.getElementById('make').scrollIntoView({ behavior: 'smooth' });
-}));
+// 상품 상세 팝업 + 주문서 사양 채우기
+(function(){
+  const pm = document.getElementById('pm'), $ = id => document.getElementById(id);
+  const catName = { academy: '학원 · 교재', person: '개인 · 선물', group: '교회 · 단체' };
+  let cur = null;
+  const applyPreset = p => {
+    const f = document.getElementById('orderForm');
+    const mb = document.querySelector('.mode[data-m="' + p.mode + '"]'); if (mb) mb.click();
+    ['size','color','binding'].forEach(k => { const r = f.querySelector('input[name="' + k + '"][value="' + p[k] + '"]'); if (r) r.checked = true; });
+    if (f.elements.pages) f.elements.pages.value = p.pages;
+    if (f.elements.qty) f.elements.qty.value = p.qty;
+    f.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+  const close = () => { pm.classList.remove('open'); pm.setAttribute('aria-hidden','true'); document.body.classList.remove('pm-lock'); };
+  document.querySelectorAll('.prod[data-preset]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    cur = a; const d = JSON.parse(a.dataset.detail);
+    $('pmTile').innerHTML = a.querySelector('.tile').innerHTML.replace(/<span class="badge">.*?<\/span>/, '');
+    $('pmCat').textContent = catName[a.dataset.cat] || '';
+    $('pmTitle').textContent = a.querySelector('.pname').textContent;
+    $('pmSpec').textContent = a.querySelector('.pspec').textContent;
+    $('pmWho').innerHTML = d.who.map(w => '<li>' + w + '</li>').join('');
+    $('pmTable').innerHTML = d.spec.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('');
+    $('pmTip').textContent = d.tip;
+    pm.classList.add('open'); pm.setAttribute('aria-hidden','false'); document.body.classList.add('pm-lock');
+  }));
+  pm.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  $('pmOrder').addEventListener('click', e => {
+    e.preventDefault(); if (!cur) return;
+    applyPreset(JSON.parse(cur.dataset.preset)); close();
+    document.getElementById('make').scrollIntoView({ behavior: 'smooth' });
+  });
+})();
 </script>
 </body>
 </html>
