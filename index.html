@@ -9,6 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
 <meta name="theme-color" content="#0d3b3e">
+<link rel="canonical" href="https://balhaebooks.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="발해커뮤니케이션">
+<meta property="og:title" content="발해커뮤니케이션 | 학원 교재 · 책 소량 인쇄">
+<meta property="og:description" content="2000년부터 파주출판도시에서 책을 만들어 온 출판사. 학원 교재, 자서전, 시집, 문집까지 적은 부수도 정성껏 만듭니다. 중소벤처기업부 지정 백년소공인.">
+<meta property="og:url" content="https://balhaebooks.com/">
+<meta property="og:image" content="https://balhaebooks.com/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "발해커뮤니케이션", "alternateName": ["발해북스", "Balhae Communication"], "url": "https://balhaebooks.com/", "image": "https://balhaebooks.com/images/og.jpg", "telephone": "+82-10-8634-1106", "email": "yangbyoungju@gmail.com", "foundingDate": "2000", "founder": {"@type": "Person", "name": "양병주"}, "address": {"@type": "PostalAddress", "streetAddress": "문발로 115, 106호 (세종출판벤처타운)", "addressLocality": "파주시", "addressRegion": "경기도", "addressCountry": "KR"}, "description": "2000년부터 파주출판도시에서 책을 만들어 온 출판사. 학원 교재, 자서전, 시집, 문집 등 책 소량 인쇄와 수험서 출판.", "award": "중소벤처기업부 지정 백년소공인 (2026)"}</script>
+
 <style>
 :root{
   --ink:#0d3b3e; --ink-2:#14504f; --paper:#f7f4ee; --line:#e3dcd0; --muted:#5e6b69;
@@ -247,6 +259,19 @@ body.pm-lock{overflow:hidden}
 @media (max-width:960px){.pr-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.pr-grid{grid-template-columns:1fr}.hb{flex-direction:column;align-items:flex-start;padding:24px}.promise{padding:24px}.hundred{border-radius:16px}}
 
+/* faq */
+.faq-sec{background:var(--white);border-top:1px solid var(--line)}
+.faq{max-width:860px;border-top:1px solid var(--line)}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:16.5px;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"Q";color:var(--accent);font-family:var(--serif);margin-right:12px}
+.qa summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:24px;font-weight:400;color:var(--muted);transition:transform .2s}
+.qa[open] summary::after{transform:rotate(45deg)}
+.qa p{margin:0 0 20px;padding-left:26px;color:#334341;font-size:15px}
+.agree a,.cf-note a,footer a.pv{text-decoration:underline}
+.cf-note{font-size:12.5px;color:var(--muted);margin:2px 0 0}
+
 /* authors */
 .authors{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .author{background:var(--ink);color:#fff;border-radius:var(--radius);padding:36px;position:relative;overflow:hidden}
@@ -409,6 +434,7 @@ footer b{color:#fff}
   .books{grid-template-columns:repeat(2,1fr)}
 }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "가격은 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "책 크기, 종이, 쪽수, 부수에 따라 달라져요. 주문서에 사양을 남기거나 전화 주시면 금액과 일정을 먼저 알려 드려요. 견적 상담은 무료예요."}}, {"@type": "Question", "name": "만드는 데 며칠 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 주문 후 7일 안에 완성돼요. 급한 교재는 인쇄 일정이 맞으면 전날 주문하고 다음 날 받으실 수도 있어요. 이 경우 추가 비용이 생길 수 있어요."}}, {"@type": "Question", "name": "원고 파일은 어떻게 보내나요?", "acceptedAnswer": {"@type": "Answer", "text": "PDF 파일을 권장해요. 주문서에 구글 드라이브나 네이버 MYBOX 공유 링크를 넣어 주시거나, 주문 후 yangbyoungju@gmail.com으로 보내 주세요. 한글(HWP)이나 워드 파일이라면 상담 때 말씀해 주세요."}}, {"@type": "Question", "name": "표지 디자인이 없어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 주문서에서 \"디자인 맡기기\"를 고르시면 발해 디자이너가 표지를 만들어 드리고, 제목만 넣은 깔끔한 기본 표지도 고를 수 있어요."}}, {"@type": "Question", "name": "인쇄 전에 미리 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "원하시면 인쇄 전에 PDF로 먼저 보여 드리고, 확인을 받은 뒤 인쇄해요."}}, {"@type": "Question", "name": "많이 주문하기 전에 샘플을 받아 볼 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 대량 주문 전에 요청하시면 1부를 먼저 테스트로 보내 드려요."}}, {"@type": "Question", "name": "인쇄가 잘못 나오면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "발해의 실수로 생긴 인쇄 불량은 당연히 다시 만들어 드려요. 받으신 뒤 문제가 있으면 바로 연락 주세요."}}, {"@type": "Question", "name": "학원 교재를 매달 같은 사양으로 다시 주문할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 처음 주문한 사양을 기억해 두고 그대로 다시 찍어 드려요. 학원 정기 주문은 별도 단가로 안내해 드려요."}}, {"@type": "Question", "name": "사무실에 직접 가서 상담할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "파주출판도시 세종출판벤처타운 106호에서 상담할 수 있어요. 오시기 전에 전화로 약속을 잡아 주세요."}}]}</script>
 </head>
 <body>
 
@@ -563,7 +589,7 @@ footer b{color:#fff}
 
         <div class="pane" data-step="4">
           <div class="review" id="review"></div>
-          <label class="agree"><input type="checkbox" id="f-agree"> 주문 처리와 견적 안내를 위해 이름, 연락처, 이메일, 주소를 수집 · 이용하는 데 동의합니다.</label>
+          <label class="agree"><input type="checkbox" id="f-agree"> 주문 처리와 견적 안내를 위해 이름, 연락처, 이메일, 주소를 수집 · 이용하는 데 동의합니다. <a href="privacy.html" target="_blank">개인정보처리방침 보기</a></label>
           <div class="hint" id="submitHint"></div>
         </div>
 
@@ -752,6 +778,27 @@ footer b{color:#fff}
   </div>
 </section>
 
+<!-- FAQ -->
+<section class="faq-sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">FAQ</span><h2>자주 묻는 질문</h2></div>
+      <p>궁금한 점이 더 있으면 전화나 문의 남기기로 편하게 물어보세요.</p>
+    </div>
+    <div class="faq">
+      <details class="qa reveal"><summary>가격은 얼마인가요?</summary><p>책 크기, 종이, 쪽수, 부수에 따라 달라져요. 주문서에 사양을 남기거나 전화 주시면 금액과 일정을 먼저 알려 드려요. 견적 상담은 무료예요.</p></details>
+      <details class="qa reveal"><summary>만드는 데 며칠 걸리나요?</summary><p>보통 주문 후 7일 안에 완성돼요. 급한 교재는 인쇄 일정이 맞으면 전날 주문하고 다음 날 받으실 수도 있어요. 이 경우 추가 비용이 생길 수 있어요.</p></details>
+      <details class="qa reveal"><summary>원고 파일은 어떻게 보내나요?</summary><p>PDF 파일을 권장해요. 주문서에 구글 드라이브나 네이버 MYBOX 공유 링크를 넣어 주시거나, 주문 후 yangbyoungju@gmail.com으로 보내 주세요. 한글(HWP)이나 워드 파일이라면 상담 때 말씀해 주세요.</p></details>
+      <details class="qa reveal"><summary>표지 디자인이 없어도 되나요?</summary><p>네. 주문서에서 "디자인 맡기기"를 고르시면 발해 디자이너가 표지를 만들어 드리고, 제목만 넣은 깔끔한 기본 표지도 고를 수 있어요.</p></details>
+      <details class="qa reveal"><summary>인쇄 전에 미리 볼 수 있나요?</summary><p>원하시면 인쇄 전에 PDF로 먼저 보여 드리고, 확인을 받은 뒤 인쇄해요.</p></details>
+      <details class="qa reveal"><summary>많이 주문하기 전에 샘플을 받아 볼 수 있나요?</summary><p>네. 대량 주문 전에 요청하시면 1부를 먼저 테스트로 보내 드려요.</p></details>
+      <details class="qa reveal"><summary>인쇄가 잘못 나오면 어떻게 하나요?</summary><p>발해의 실수로 생긴 인쇄 불량은 당연히 다시 만들어 드려요. 받으신 뒤 문제가 있으면 바로 연락 주세요.</p></details>
+      <details class="qa reveal"><summary>학원 교재를 매달 같은 사양으로 다시 주문할 수 있나요?</summary><p>네. 처음 주문한 사양을 기억해 두고 그대로 다시 찍어 드려요. 학원 정기 주문은 별도 단가로 안내해 드려요.</p></details>
+      <details class="qa reveal"><summary>사무실에 직접 가서 상담할 수 있나요?</summary><p>파주출판도시 세종출판벤처타운 106호에서 상담할 수 있어요. 오시기 전에 전화로 약속을 잡아 주세요.</p></details>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact">
   <div class="wrap">
@@ -775,6 +822,7 @@ footer b{color:#fff}
           <input name="phone" placeholder="연락처 또는 이메일" required>
           <textarea name="msg" placeholder="문의 내용 (교재 제작이라면 사이즈, 부수, 페이지 수, 컬러 여부를 적어 주세요)"></textarea>
           <button class="btn primary" type="submit" style="justify-content:center;cursor:pointer">보내기</button>
+          <p class="cf-note">보내기를 누르면 답변을 위해 이름과 연락처를 수집 · 이용하는 데 동의하는 것으로 봅니다. <a href="privacy.html" target="_blank">개인정보처리방침</a></p>
         </form>
       </div>
       <div class="box reveal">
@@ -815,7 +863,7 @@ footer b{color:#fff}
       <!--BIZINFO-->전화 010-8634-1106 · 이메일 yangbyoungju@gmail.com<br>
       중소벤처기업부 지정 백년소공인 (2026. 7. 27.)
     </div>
-    <div style="text-align:right">© 2026 Balhae Communication. All rights reserved.<br>개인정보처리방침</div>
+    <div style="text-align:right">© 2026 Balhae Communication. All rights reserved.<br><a class="pv" href="privacy.html"><b>개인정보처리방침</b></a></div>
   </div>
 </footer>
 
